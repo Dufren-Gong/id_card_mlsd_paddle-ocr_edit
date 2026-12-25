@@ -270,6 +270,11 @@ def get_budan_info(index, excel_row, info_json, add_flag=False):
                 info_json['住址'] = excel_row['地址']
         if add_flag:
             assert excel_row['货单号码'] != '' and not pd.isna(excel_row['货单号码'])
+        try:
+            company = excel_row['公司(xx公司，登记证号码：xx，股东名：xx)'].strip().replace(',', '，')
+            company = re.sub(r'[\n\r ]', '', company)
+        except:
+            company = ''
     except:
         return None
     try:
@@ -286,7 +291,8 @@ def get_budan_info(index, excel_row, info_json, add_flag=False):
                        '0',
                        check.annual_fee,
                        excel_row['独立经销商卡号'],
-                       excel_row['货单号码'])
+                       excel_row['货单号码'],
+                       company=company)
     except:
         return None
 
@@ -304,6 +310,11 @@ def get_buka_info(index, excel_row, info_json, add_flag = False):
                 info_json['住址'] = excel_row['地址']
         if add_flag:
             assert excel_row['货单号码'] != '' and not pd.isna(excel_row['货单号码'])
+        try:
+            company = excel_row['公司(xx公司，登记证号码：xx，股东名：xx)'].strip().replace(',', '，')
+            company = re.sub(r'[\n\r ]', '', company)
+        except:
+            company = ''
     except:
         return None
     try:
@@ -320,7 +331,8 @@ def get_buka_info(index, excel_row, info_json, add_flag = False):
                        '0',
                        check.annual_fee,
                        excel_row['独立经销商卡号'],
-                       excel_row['货单号码'])
+                       excel_row['货单号码'],
+                       company=company)
     except:
         return None
 
@@ -338,6 +350,11 @@ def get_tuidan_info(index, excel_row, info_json, add_flag = False):
         if add_flag:
             assert excel_row['独立经销商卡号'] != '' and not pd.isna(excel_row['独立经销商卡号'])
             assert excel_row['货单号码'] != '' and not pd.isna(excel_row['货单号码'])
+        try:
+            company = excel_row['公司(xx公司，登记证号码：xx，股东名：xx)'].strip().replace(',', '，')
+            company = re.sub(r'[\n\r ]', '', company)
+        except:
+            company = ''
     except:
         return None
     try:
@@ -354,7 +371,8 @@ def get_tuidan_info(index, excel_row, info_json, add_flag = False):
                        '0',
                        check.annual_fee,
                        excel_row['独立经销商卡号'],
-                       excel_row['货单号码'])
+                       excel_row['货单号码'],
+                       company=company)
     except:
         return None
 

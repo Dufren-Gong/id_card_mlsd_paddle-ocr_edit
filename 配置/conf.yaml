@@ -89,7 +89,7 @@ pdf_to_pic_config:
   color: 'rgb' #色彩域，'rgb'或者'gray', gray快
   resolution: 2048 #分辨率，越高越清晰，但是越慢，1200， 1600，2048
 
-version: 2.1.1 #版本号
+version: 2.2.1 #版本号
 temp_text_color: green #暂存文本字体的颜色
 check_back: true #是否检查背面信息
 tolerate_days: 30 #有效期还剩多久开始报错
@@ -139,10 +139,7 @@ conda_env_name: paddle-ocr #更新程序的时候，需要激活的conda环境�
 update_shell_path: 配置/update_windows.bat
 
 #根据不同公司设置的选项
-companys: [Allianse, BASTION, SIBELLAC_HOLDINGS_LIMITED, Belle_Venture_Holding(HK)Ltd, DIGITAL_CROWN_HOLDINGS_(HK)_LTD]
-BASTION_config:
-  zhuandan_before: '90' #时间点前转单的费用
-  zhuandan_after: '60' #时间点后转单的费用
+companys: [Allianse, SIBELLAC_HOLDINGS_LIMITED, Belle_Venture_Holding(HK)Ltd, DIGITAL_CROWN_HOLDINGS_(HK)_LTD]
 SIBELLAC_HOLDINGS_LIMITED_config:
   zhuandan_before: '60' #时间点前转单的费用
   zhuandan_after: '60' #时间点后转单的费用
@@ -158,5 +155,5 @@ Allianse_config:
 
 #不同公司特定，定制功能配置
 unique_settings:
-  shouquan_add_client_name: [SIBELLAC_HOLDINGS_LIMITED] #授权单添加委托方公司名称的公司列表
-  shouquan_add_beiweituo_name: [Allianse, BASTION] #授权单添加受委托方公司名称的公司列表
+  shouquan_add_client_name: [] #授权单添加委托方公司名称的公司列表
+  shouquan_add_beiweituo_name: [Allianse, SIBELLAC_HOLDINGS_LIMITED] #授权单添加受委托方公司名称的公司列表

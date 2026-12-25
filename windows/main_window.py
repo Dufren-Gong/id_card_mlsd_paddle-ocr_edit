@@ -96,12 +96,12 @@ class Main_Window(QMainWindow):
                         self.folder_path = floader_path
                     if self.folder_path:
                         folder_path_pic = os.listdir(self.folder_path)
-                        self.folder_path = [os.path.join(self.folder_path, i) for i in folder_path_pic if i.rsplit('.', maxsplit=1)[-1] in self.formates[:-1]]
+                        self.folder_path = [os.path.join(self.folder_path, i) for i in folder_path_pic if i.rsplit('.', maxsplit=1)[-1].lower() in self.formates[:-1]]
                         if len(self.folder_path) == 0:
                             self.folder_path = None
                 elif self.row_zero.file_type_combobox.currentIndex() == 1:
                     self.folder_path, _ = QFileDialog.getOpenFileNames(self, '选择照片文件', '',
-                                                                        '图像文件 (*.jpg *.jpeg *.png);;所有文件 (*)')
+                                                                        '图像文件 (*.jpg *.jpeg *.png *.JPG *.JPEG *.PNG);;所有文件 (*)')
                 if self.folder_path != '' and self.folder_path != []:
                     if self.folder_path == None:
                         self.select_file_flag = False
@@ -131,7 +131,7 @@ class Main_Window(QMainWindow):
                     if ".DS_Store" in files:
                         files.remove('.DS_Store')
                     if selected_options == self.concat_index:
-                        files = [i for i in files if i.rsplit('.', maxsplit = 1)[-1] in self.formates]
+                        files = [i for i in files if i.rsplit('.', maxsplit = 1)[-1].lower() in self.formates]
                         if len(files) == 0:
                             self.show_info.set_show_text('所选文件夹无可合并信息!检查是否全是同名文件或者选择了合并到同一个文件')
                         else:
@@ -1038,7 +1038,7 @@ class Main_Window(QMainWindow):
             cut_paths = os.listdir(need_to_cut_between_path)
             if '.DS_Store' in cut_paths:
                 cut_paths.remove('.DS_Store')
-            cut_paths = [i for i in cut_paths if i.rsplit('.', maxsplit=1)[-1] in self.formates[:-1]]
+            cut_paths = [i for i in cut_paths if i.rsplit('.', maxsplit=1)[-1].lower() in self.formates[:-1]]
             if len(cut_paths) != 0:
                 proportion = self.global_config['cut_proportion']
                 unix_date = get_data_str()
@@ -1054,7 +1054,7 @@ class Main_Window(QMainWindow):
             cut_paths = os.listdir(height_need_to_cut_between_path)
             if '.DS_Store' in cut_paths:
                 cut_paths.remove('.DS_Store')
-            cut_paths = [i for i in cut_paths if i.rsplit('.', maxsplit=1)[-1] in self.formates[:-1]]
+            cut_paths = [i for i in cut_paths if i.rsplit('.', maxsplit=1)[-1].lower() in self.formates[:-1]]
             if len(cut_paths) != 0:
                 proportion = self.global_config['height_cut_proportion']
                 unix_date = get_data_str()
